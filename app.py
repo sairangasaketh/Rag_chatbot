@@ -102,5 +102,8 @@ with gr.Blocks(title="Document RAG Chatbot") as demo:
 
 if __name__ == "__main__":
     server_port = int(os.getenv("PORT", "7860"))
+    # Use localhost for local development; switch to 0.0.0.0 on hosted platforms.
+    default_server_name = "0.0.0.0" if os.getenv("PORT") else "127.0.0.1"
+    server_name = os.getenv("SERVER_NAME", default_server_name)
     share_link = os.getenv("GRADIO_SHARE", "false").lower() in {"1", "true", "yes"}
-    demo.launch(server_name="0.0.0.0", server_port=server_port, share=share_link)
+    demo.launch(server_name=server_name, server_port=server_port, share=share_link)
